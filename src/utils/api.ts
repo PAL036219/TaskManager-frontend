@@ -2,7 +2,7 @@ import axios from 'axios';
 
 
 const api = axios.create({
-  baseURL: 'http://taskmanager-backend-production-2790.up.railway.app',
+  baseURL: 'https://taskmanager-backend-production-2790.up.railway.app',
 });
 
 // Add a request interceptor
