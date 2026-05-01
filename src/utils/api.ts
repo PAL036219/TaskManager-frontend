@@ -1,7 +1,8 @@
 import axios from 'axios';
 
+
 const api = axios.create({
-  baseURL: 'http://localhost:8080',
+  baseURL: 'http://taskmanager-backend-production-2790.up.railway.app',
 });
 
 // Add a request interceptor
