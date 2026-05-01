@@ -37,14 +37,15 @@ export interface TaskResponse {
   title: string;
   description: string;
   dueDate: string;
-  priority: 'Low' | 'Medium' | 'High' | 'Urgent';
-  status: 'Todo' | 'In Progress' | 'Review' | 'Done';
+  priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
+  status: 'TODO' | 'IN_PROGRESS' | 'REVIEW' | 'DONE';
   assigneeId: string;
   assigneeName: string;
   createdById: string;
   createdAt: string;
   updatedAt: string;
   overdue: boolean;
+  projectName?: string;
 }
 
 export interface DashboardStats {

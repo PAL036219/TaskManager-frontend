@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { 
   Plus, Users, Trash2, Calendar, User, Flag, 
   MoreVertical, CheckCircle2, Circle, Clock, 
-  AlertCircle, Loader2, X, Search, Filter
+  AlertCircle, X, Search
 } from 'lucide-react';
 import { fetchProjectById, addProjectMember } from '../store/projectSlice';
 import { fetchTasks, createTask, updateTask, deleteTask } from '../store/taskSlice';
@@ -103,11 +103,6 @@ const ProjectDetails = () => {
       'LOW': { label: 'Low', color: 'bg-green-500/20 text-green-400 border-green-500/30', icon: Flag }
     };
     return priorities[priority?.toUpperCase() as keyof typeof priorities] || priorities['MEDIUM'];
-  };
-
-  const getStatusIcon = (status: string) => {
-    const column = columns.find(c => c.status === status);
-    return column?.icon || Circle;
   };
 
   const filteredTasks = tasks.filter(task => 

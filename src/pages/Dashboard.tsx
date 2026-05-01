@@ -40,8 +40,8 @@ const Dashboard = () => {
   };
 
   const getProgressPercentage = () => {
-    if (!stats || stats.totalTasks === 0) return 0;
-    return Math.round((stats.completedTasks / stats.totalTasks) * 100);
+    if (!stats || stats.total === 0) return 0;
+    return Math.round((stats.done / stats.total) * 100);
   };
 
   return (
@@ -76,7 +76,7 @@ const Dashboard = () => {
                 <div className="p-3 bg-blue-500/20 rounded-xl">
                   <Briefcase className="w-6 h-6 text-blue-400" />
                 </div>
-                <span className="text-3xl font-bold text-white">{stats?.totalTasks || 0}</span>
+                <span className="text-3xl font-bold text-white">{stats?.total || 0}</span>
               </div>
               <p className="text-slate-400 text-sm font-medium">Total Tasks</p>
               <div className="mt-2 h-1 bg-white/10 rounded-full overflow-hidden">
@@ -92,7 +92,7 @@ const Dashboard = () => {
                 <div className="p-3 bg-green-500/20 rounded-xl">
                   <CheckCircle className="w-6 h-6 text-green-400" />
                 </div>
-                <span className="text-3xl font-bold text-white">{stats?.completedTasks || 0}</span>
+                <span className="text-3xl font-bold text-white">{stats?.done || 0}</span>
               </div>
               <p className="text-slate-400 text-sm font-medium">Completed</p>
               <div className="mt-2 h-1 bg-white/10 rounded-full overflow-hidden">
@@ -108,11 +108,11 @@ const Dashboard = () => {
                 <div className="p-3 bg-red-500/20 rounded-xl">
                   <AlertCircle className="w-6 h-6 text-red-400" />
                 </div>
-                <span className="text-3xl font-bold text-white">{stats?.overdueTasks || 0}</span>
+                <span className="text-3xl font-bold text-white">{stats?.overdue || 0}</span>
               </div>
               <p className="text-slate-400 text-sm font-medium">Overdue</p>
               <div className="mt-2 h-1 bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full bg-red-500 rounded-full transition-all duration-500" style={{ width: `${stats?.overdueTasks ? (stats.overdueTasks / stats.totalTasks) * 100 : 0}%` }}></div>
+                <div className="h-full bg-red-500 rounded-full transition-all duration-500" style={{ width: `${stats?.overdue ? (stats.overdue / stats.total) * 100 : 0}%` }}></div>
               </div>
             </div>
           </div>
